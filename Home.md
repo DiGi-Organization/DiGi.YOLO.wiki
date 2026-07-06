@@ -1,5 +1,3 @@
-# DiGi.YOLO Wiki
-
 YOLO image analysis wrapper for detecting elements and layouts in architectural design files.
 
 * **Target Framework:** `netstandard2.0`
