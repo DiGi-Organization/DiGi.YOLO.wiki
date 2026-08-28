@@ -2,6 +2,21 @@ YOLO image analysis wrapper for detecting elements and layouts in architectural 
 
 * **Target Framework:** `netstandard2.0`
 
+### 📚 API Reference
+* [DiGi.YOLO Overview](DiGi.YOLO/DiGi.YOLO.Overview.md)
+* [Classes](DiGi.YOLO/DiGi.YOLO.Classes.md) — Core models (`YOLOModel`, `Image`, `Label`, `BoundingBox`, `BoundingBoxResult`)
+* [Interfaces](DiGi.YOLO/DiGi.YOLO.Interfaces.md) — Core interfaces (`IBoundingBox`)
+* [Enums](DiGi.YOLO/DiGi.YOLO.Enums.md) — Data split categories (`Category.Train`, `Category.Validate`, `Category.Test`)
+* [Constants](DiGi.YOLO/DiGi.YOLO.Constants.md) — Directory names and file extensions
+
+### 🚀 Key Features & Usage
+* **Runner Script Export (`Modify.WriteScripts`):** Extract embedded Python runner scripts (`train.py`, `predict.py`, `utils.py`, `requirements.txt`) directly into any directory.
+* **Inference (`predict.py`):** Configurable command-line tool supporting `--model`, `--source`, `--conf`, and `--output` options.
+* **Dataset Management:** Automatic dataset structure layout, configuration generation (`conf.yaml`), image and label serialization.
+
+### 🔗 Dependencies
+* [[DiGi.Core]|https://github.com/ZiolkowskiJakub/DiGi.Core/wiki]
+
 ---
 
 ## 🌐 DiGi Ecosystem
@@ -11,4 +26,3 @@ YOLO image analysis wrapper for detecting elements and layouts in architectural 
 * **Simulation:** [DiGi.Analytical](https://github.com/ZiolkowskiJakub/DiGi.Analytical/wiki) | [DiGi.Solar](https://github.com/ZiolkowskiJakub/DiGi.Solar/wiki) | [DiGi.Tas](https://github.com/ZiolkowskiJakub/DiGi.Tas/wiki)
 
 *Part of the DiGi software suite for BIM and CAD integrations.*
-
