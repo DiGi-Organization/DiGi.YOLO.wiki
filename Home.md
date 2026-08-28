@@ -2,8 +2,9 @@ YOLO image analysis wrapper for detecting elements and layouts in architectural 
 
 * **Target Framework:** `netstandard2.0`
 
-### 📚 API Reference
+### 📚 API Reference & Guides
 * [DiGi.YOLO Overview](DiGi.YOLO/DiGi.YOLO.Overview.md)
+* [Running Scripts Manually](Running-Scripts-Manually.md) — Step-by-step guide for `predict.py` and `train.py`
 * [Classes](DiGi.YOLO/DiGi.YOLO.Classes.md) — Core models (`YOLOModel`, `Image`, `Label`, `BoundingBox`, `BoundingBoxResult`)
 * [Interfaces](DiGi.YOLO/DiGi.YOLO.Interfaces.md) — Core interfaces (`IBoundingBox`)
 * [Enums](DiGi.YOLO/DiGi.YOLO.Enums.md) — Data split categories (`Category.Train`, `Category.Validate`, `Category.Test`)
