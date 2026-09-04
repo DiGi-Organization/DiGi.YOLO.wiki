@@ -18,7 +18,7 @@ YOLO image analysis wrapper for detecting elements and layouts in architectural 
 * **Dataset Management:** Automatic dataset structure layout, configuration generation (`conf.yaml`), image and label serialization.
 
 ### 🔗 Dependencies
-* [[DiGi.Core]|https://github.com/ZiolkowskiJakub/DiGi.Core/wiki]
+* [[DiGi.Core|https://github.com/ZiolkowskiJakub/DiGi.Core/wiki]]
 
 ---
 
