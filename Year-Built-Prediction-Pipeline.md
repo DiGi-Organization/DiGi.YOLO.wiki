@@ -4,6 +4,9 @@ The **Year Built Prediction Pipeline** is an automated, machine learning and com
 
 The pipeline pairs a historical aerial orthophoto time-series detector (**DiGi.YOLO**) with a gradient boosted regressor (**DiGi.GIS.ML**), fully orchestrated and database-backed via **DiGi.GIS.YOLO.UI.ConsoleApp**.
 
+> [!TIP]
+> **To actually run it, start at [Running a County](https://github.com/ZiolkowskiJakub/DiGi.GIS.YOLO.UI/wiki/Running-a-County).** That page carries the standing operator recipe — which runs fill which features, the order they must go in, the readiness check, and how to verify what was stored. This page explains how the pipeline works; that one says what to do.
+
 ---
 
 ## 1. Problem Statement & Conceptual Design
@@ -171,6 +174,7 @@ Per [DiGi.YOLO#10](https://github.com/ZiolkowskiJakub/DiGi.YOLO/issues/10), depr
 ## 6. Related Documentation & Guides
 
 * **[Running YOLO Scripts Manually](Running-Scripts-Manually.md):** Guide for running `predict.py`, `train.py`, and `export.py` directly from the command line.
+* **[Running a County (DiGi.GIS.YOLO.UI)](https://github.com/ZiolkowskiJakub/DiGi.GIS.YOLO.UI/wiki/Running-a-County):** The standing operator recipe — run order, county readiness check, per-pass options files, verification and exit-code triage. **Start here to run the pipeline.**
 * **[ConsoleApp Operator Guide (DiGi.GIS.YOLO.UI)](https://github.com/ZiolkowskiJakub/DiGi.GIS.YOLO.UI/wiki/Using-the-ConsoleApp):** Complete operational manual for `DiGi.GIS.YOLO.UI.ConsoleApp.exe` with configuration samples, recovery procedures, and exit codes.
 * **[ML Regressor Model (DiGi.GIS.ML)](https://github.com/ZiolkowskiJakub/DiGi.GIS.ML/wiki/Year-Built-Prediction):** Architecture and performance metrics of the ML.NET construction year predictor.
 * **[DiGi.YOLO Wiki Home](Home.md):** Repository landing page.
