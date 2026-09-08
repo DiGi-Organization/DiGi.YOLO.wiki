@@ -109,6 +109,11 @@ If the environment preflight fails, the process immediately exits with exit code
 Execution of the complete pipeline is handled unattended by the headless console runner:
 **`DiGi.GIS.YOLO.UI.ConsoleApp.exe`** (from [DiGi.GIS.YOLO.UI](https://github.com/ZiolkowskiJakub/DiGi.GIS.YOLO.UI)).
 
+There are **two ways to start it**, and both end in that same executable:
+
+* **By hand**, with an options file — every flag available, which is what the samples below describe.
+* **From the tray application** (`DiGi.GIS.PostgreSQL.UI` → *Predict year built*), which asks only for the run's scope and then runs the full six-step flow. On a deployed host the runner is an optional extension of that application, at `<DiGi.GIS.PostgreSQL.UI>\extensions\DiGi.GIS.YOLO.UI.ConsoleApp`, so a machine without the ML payload simply does not offer the task. The standing operator recipe is [Running a County](https://github.com/ZiolkowskiJakub/DiGi.GIS.YOLO.UI/wiki/Running-a-County).
+
 ### Options Configuration (`YearBuiltPredictionPipelineOptions.json`)
 
 ```json
