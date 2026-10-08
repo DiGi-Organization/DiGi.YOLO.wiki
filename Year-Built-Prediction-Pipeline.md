@@ -57,25 +57,21 @@ This enables the detector to learn visual presence versus absence across histori
 
 ## 2. Model Weights & Provenance
 
-The production pipeline relies on a single, frozen checkpoint located in the git-ignored `user files/YOLO/models/model.pt` (copied to `bin/YOLO/models/model.pt` during compilation).
+The production pipeline relies on a single, frozen checkpoint located in the git-ignored `user files/YOLO/models/model.pt` (copied to `bin/YOLO/models/model.pt` during compilation). Since **2026-10-08** that is `train9_fresh`, selected by the detector gate of [DiGi.GIS.YOLO.UI#12](https://github.com/ZiolkowskiJakub/DiGi.GIS.YOLO.UI/issues/12) and shipped together with a regressor retrained on its detections ([DiGi.GIS.ML#13](https://github.com/ZiolkowskiJakub/DiGi.GIS.ML/issues/13)). The full provenance, read from the checkpoint, is in the [README](https://github.com/ZiolkowskiJakub/DiGi.YOLO#frozen-weights-provenance).
 
-The training parameters and checkpoint provenance are permanently recorded:
-
-| Property | Value |
-|---|---|
-| **Checkpoint Name** | `model.pt` |
-| **Training Run** | `train8` (continuation of `train7`) |
-| **Creation Date** | 2025-05-23 |
-| **Framework Version** | `ultralytics` 8.3.130 |
-| **Epochs** | 150 (on top of `train7`) |
-| **Input Image Size (`imgsz`)** | 640 |
-| **Batch Size** | 16 |
-| **Random Seed** | 0 |
-| **Optimizer** | `auto` |
-| **Base Weights** | `runs/detect/train7/weights/best.pt` |
+| Property | `train9_fresh` (shipped) | `train8` (previous; the rollback) |
+|---|---|---|
+| **Architecture** | YOLO26x | YOLOv8x |
+| **Saved** | 2026-10-07 | 2025-05-23 |
+| **Framework Version** | `ultralytics` 8.4.165 | `ultralytics` 8.3.130 |
+| **Epochs** | 150 (best 145) | 150 (on top of `train7`) |
+| **Image size / batch / seed / optimizer** | 640 / 16 / 0 / `auto` | 640 / 16 / 0 / `auto` |
+| **Started from** | `base/yolo26x.pt` (COCO pretrained) | `runs/detect/train7/weights/best.pt` |
+| **Dataset** | 25 008 labelled buildings rebuilt from the database | lost |
+| **SHA-256** | `2dd833e438ffcb1352ae7675063c9f0c97ca1c39ce6410a0bfab96e8b3cbdc9a` | `c79d2edfb776c913494d698cd1899ed1a6c92d7caad594b674d39ce5ada7ea38` |
 
 > [!NOTE]
-> Weights are frozen and not tracked in source control (130 MB). They must reside in `user files/YOLO/models/model.pt` to be automatically deployed to application output directories.
+> Weights are frozen and not tracked in source control. Only `model.pt` is deployment content; earlier and candidate weights are kept in a training directory outside the workspace. The detector and the year-built regressor ship as a pair: the regressor is fitted to one detector's features.
 
 ---
 
@@ -90,7 +86,7 @@ pip install -r requirements.txt
 ```
 
 The dependencies are pinned for reproducibility:
-- **`ultralytics==8.3.130`**: Pinned to the exact version that exported the frozen checkpoint. A differing ultralytics version alters detection heuristics and suppresses different box candidates.
+- **`ultralytics==8.4.165`**: Pinned exactly, because a different ultralytics can be a different detector. The shipped YOLO26x checkpoint was trained and written by 8.4.165 and does not load under 8.3.130; the runner's preflight refuses an older version. 8.4.165 was adopted after it reproduced `train8`'s detections exactly ([#17](https://github.com/ZiolkowskiJakub/DiGi.YOLO/issues/17)).
 - **`torch>=2.6`**: CUDA-enabled PyTorch build recommended. Inference throughput reaches **75–90 images/second on GPU** versus ~5 images/second on CPU.
 
 ### Environment Preflight Check
