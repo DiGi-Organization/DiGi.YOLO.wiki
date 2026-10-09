@@ -4,7 +4,7 @@ YOLO image analysis wrapper for detecting elements and layouts in architectural 
 
 ### 📚 API Reference & Guides
 * [DiGi.YOLO Overview](DiGi.YOLO/DiGi.YOLO.Overview.md)
-* [Year Built Prediction Pipeline](Year-Built-Prediction-Pipeline.md) — Automated historical aerial orthophoto inference and regressor integration
+* [Year Built Prediction Pipeline](Year-Built-Prediction-Pipeline.md) — Automated historical aerial orthophoto inference and detector-only dating
 * [Running Scripts Manually](Running-Scripts-Manually.md) — Step-by-step guide for `predict.py` and `train.py`
 * [Classes](DiGi.YOLO/DiGi.YOLO.Classes.md) — Core models (`YOLOModel`, `Image`, `Label`, `BoundingBox`, `BoundingBoxResult`)
 * [Interfaces](DiGi.YOLO/DiGi.YOLO.Interfaces.md) — Core interfaces (`IBoundingBox`)
@@ -12,7 +12,7 @@ YOLO image analysis wrapper for detecting elements and layouts in architectural 
 * [Constants](DiGi.YOLO/DiGi.YOLO.Constants.md) — Directory names and file extensions
 
 ### 🚀 Key Features & Usage
-* **Year Built Prediction Pipeline:** Integrates frozen YOLO detection weights into an end-to-end automated pipeline scoring building construction years from historical aerial imagery.
+* **Year Built Prediction Pipeline:** Integrates frozen YOLO detection weights into an end-to-end automated pipeline dating building construction years from historical aerial imagery.
 * **Runner Script Export (`Modify.WriteScripts`):** Extract embedded Python runner scripts (`train.py`, `predict.py`, `utils.py`, `requirements.txt`) directly into any directory.
 * **Inference (`predict.py`):** Configurable command-line tool supporting `--model`, `--source`, `--conf`, and `--output` options.
 * **Dataset Management:** Automatic dataset structure layout, configuration generation (`conf.yaml`), image and label serialization.
